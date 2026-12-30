@@ -80,6 +80,9 @@ header { position: sticky; top: 0; z-index: 50; background: #fcfcfc; border-bott
 .mobile-panel[hidden] { display: none; }
 .mobile-panel a { display: block; padding: 16px 4px; font-size: 1.05rem; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
 .mobile-panel .btn { margin-top: 20px; width: 100%; }
+.mobile-panel a.btn-cta { color: #102b16; text-align: center; justify-content: center; }
+.mobile-panel a.btn-outline { text-align: center; justify-content: center; }
+.mobile-panel a.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 /* ============ HERO (home) ============ */
 .hero {

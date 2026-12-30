@@ -1,14 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KLERZCF6E5"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-KLERZCF6E5');
-  </script>
+  <script defer src="analytics.js"></script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,22 +29,106 @@
   <link rel="icon" href="assets/logo-icon.png" type="image/png" />
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MedicalClinic",
-    "name": "WorkWell Health — Mobile DOT Physicals",
-    "url": "https://workwell-health.com/",
-    "telephone": "+1-941-457-9825",
-    "priceRange": "$100",
-    "makesOffer": [
-      { "@type": "Offer", "name": "DOT Physical Exam (CDL Medical Card)", "price": "100", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "USCG Captain's License Physical", "price": "130", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "On-Site Drug Screens" },
-      { "@type": "Offer", "name": "Non-DOT & Pre-Employment Physicals" },
-      { "@type": "Offer", "name": "PPD / TB Testing" },
-      { "@type": "Offer", "name": "Fleet & Group On-Site Physicals" }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "name": "WorkWell Health",
+  "url": "https://workwell-health.com/",
+  "telephone": "+1-941-457-9825",
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "name": "DOT Physical Exam (CDL Medical Card)",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "DOT Physical Exam (CDL Medical Card)",
+        "provider": {
+          "@id": "https://workwell-health.com/#clinic"
+        }
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 100,
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "USCG Captain's License Physical",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "USCG Captain's License Physical",
+        "provider": {
+          "@id": "https://workwell-health.com/#clinic"
+        }
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 130,
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "On-Site Drug Screens",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "On-Site Drug Screens",
+        "provider": {
+          "@id": "https://workwell-health.com/#clinic"
+        }
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Non-DOT & Pre-Employment Physicals",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Non-DOT & Pre-Employment Physicals",
+        "provider": {
+          "@id": "https://workwell-health.com/#clinic"
+        }
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "PPD / TB Testing",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "PPD / TB Testing",
+        "provider": {
+          "@id": "https://workwell-health.com/#clinic"
+        }
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Fleet & Group On-Site Physicals",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Fleet & Group On-Site Physicals",
+        "provider": {
+          "@id": "https://workwell-health.com/#clinic"
+        }
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Breath Alcohol Testing",
+      "price": "70",
+      "priceCurrency": "USD",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Breath Alcohol Testing",
+        "provider": {
+          "@id": "https://workwell-health.com/#clinic"
+        }
+      }
+    }
+  ],
+  "@id": "https://workwell-health.com/#clinic",
+  "legalName": "WorkWell Health, PLLC"
+}
   </script>
 </head>
 <body>
@@ -101,8 +178,8 @@
     <div class="wrap">
       <p class="breadcrumb"><a href="index.html">Home</a> / Services</p>
       <p class="kicker">What we do</p>
-      <h1>Exams, on your terms</h1>
-      <p class="lede">Every service is performed at your location — truck, yard, dock, or terminal — by a FMCSA-certified medical examiner. No clinic visit required.</p>
+      <h1>Mobile DOT, USCG and occupational health services</h1>
+      <p class="lede">WorkWell Health brings mobile exams and testing to drivers, merchant mariners, employers and fleets at your location, from Port Charlotte and Fort Myers to Sarasota, Naples and the surrounding Southwest Florida service area.</p>
     </div>
   </section>
 
@@ -110,47 +187,54 @@
   <section class="services" id="services">
     <div class="wrap">
       <div class="svc-grid">
-        <div class="svc reveal">
+        <div class="svc reveal" id="dot-physical">
           <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8h-3V4H3v13h2a3 3 0 0 0 6 0h4a3 3 0 0 0 6 0h2v-5l-3-4Z"/><circle cx="8" cy="17" r="1.4"/><circle cx="18" cy="17" r="1.4"/></svg></span>
-          <h3>DOT Physicals</h3>
+          <h3>DOT physicals / CDL medical card</h3>
           <p>The full FMCSA exam for CDL drivers — vision, hearing, blood pressure, urinalysis, and medical history. Results and paperwork provided the same visit when you pass.</p>
           <span class="tag">As low as $100</span>
+          <a class="btn btn-primary svc-book" href="contact.html#book" data-booking-service="DOT Physical">Request an appointment</a>
         </div>
-        <div class="svc reveal">
+        <div class="svc reveal" id="uscg-physical">
           <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19 17V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v10"/><path d="M12 3v2"/></svg></span>
-          <h3>Captain's License</h3>
+          <h3>USCG / Captain’s license physical</h3>
           <p>USCG merchant mariner physicals for charter captains and crew — completed on Coast Guard Form CG-719K for MMC applications and renewals, right at the dock.</p>
           <span class="tag">Starting at $130</span>
+          <a class="btn btn-primary svc-book" href="contact.html#book" data-booking-service="Coast Guard / Captain's Physical">Request an appointment</a>
         </div>
-        <div class="svc reveal">
+        <div class="svc reveal" id="drug-screen">
           <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2v6.5L19 16a2 2 0 0 1-1.7 3H6.7A2 2 0 0 1 5 16l4.5-7.5V2"/><path d="M7 2h10"/><path d="M7.5 12h9"/></svg></span>
           <h3>On-Site Drug Screens</h3>
           <p>DOT and non-DOT drug testing at your location — pre-employment, random, post-accident, or return-to-duty.</p>
           <span class="tag">As low as $70</span>
+          <a class="btn btn-primary svc-book" href="contact.html#book" data-booking-service="Drug Screen">Request an appointment</a>
         </div>
-        <div class="svc reveal">
+        <div class="svc reveal" id="non-dot-physical">
           <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span>
           <h3>Non-DOT Physicals</h3>
           <p>Pre-employment, return-to-work, and program physicals built to your employer's exact requirements.</p>
           <span class="tag">As low as $60</span>
+          <a class="btn btn-primary svc-book" href="contact.html#book" data-booking-service="Non-DOT Physical">Request an appointment</a>
         </div>
-        <div class="svc reveal">
+        <div class="svc reveal" id="tb-testing">
           <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
           <h3>PPD / TB Testing</h3>
           <p>TB skin tests for healthcare, school, and employment requirements — placed and read at your convenience.</p>
           <span class="tag">$40</span>
+          <a class="btn btn-primary svc-book" href="contact.html#book" data-booking-service="PPD / TB Test">Request an appointment</a>
         </div>
-        <div class="svc reveal">
+        <div class="svc reveal" id="fleet">
           <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
           <h3>Fleet &amp; Group Visits</h3>
           <p>Waste fleets, food distributors, delivery crews — we set up on-site and certify your whole roster back-to-back. Minimum of 3 people per visit.</p>
           <span class="tag">Quote only</span>
+          <a class="btn btn-primary svc-book" href="contact.html#book" data-booking-service="Fleet or Group Visit">Request an appointment</a>
         </div>
-        <div class="svc reveal">
+        <div class="svc reveal" id="breath-alcohol-testing">
           <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg></span>
           <h3>Breath Alcohol Testing</h3>
           <p>On-site breath alcohol testing at your location. After-hours visits quoted separately.</p>
           <span class="tag">$70</span>
+          <a class="btn btn-primary svc-book" href="contact.html#book" data-booking-service="Breath Alcohol Testing">Request an appointment</a>
         </div>
       </div>
     </div>
@@ -173,7 +257,7 @@
       <p class="reveal" style="margin-top:28px;color:var(--muted);font-size:.92rem">Trusted by employers across Southwest Florida, including BlueBell Creamery, Waste Management, EcoSouth, and Premier Maritime.</p>
       <div class="faq-cta reveal">
         <p>Ready to schedule your fleet or crew?</p>
-        <a class="btn btn-primary" href="contact.html">Book a fleet visit</a>
+        <a class="btn btn-primary" href="contact.html#book" data-booking-service="Fleet or Group Visit">Book a fleet visit</a>
       </div>
     </div>
   </section>
@@ -254,7 +338,7 @@
       Call Now
     </a>
     <a class="btn btn-outline" href="sms:+19414579825" style="background:#fff">Text</a>
-    <a class="btn btn-outline" href="contact.html" style="background:#fff">Book Visit</a>
+    <a class="btn btn-outline" href="contact.html#book" style="background:#fff">Book Visit</a>
   </div>
 
   <script>
@@ -269,12 +353,23 @@
         const isOpen = !mobilePanel.hidden;
         mobilePanel.hidden = isOpen;
         menuBtn.setAttribute("aria-expanded", String(!isOpen));
+        menuBtn.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !mobilePanel.hidden) {
+          mobilePanel.hidden = true;
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.setAttribute("aria-label", "Open menu");
+          menuBtn.focus();
+        }
       });
       mobilePanel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
         mobilePanel.hidden = true;
         menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open menu");
       }));
     }
   </script>
+  <script defer src="booking.js"></script>
 </body>
 </html>

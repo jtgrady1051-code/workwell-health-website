@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://workwell-health.com/sitemap.xml

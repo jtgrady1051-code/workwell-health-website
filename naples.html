@@ -1,14 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KLERZCF6E5"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-KLERZCF6E5');
-  </script>
+  <script defer src="analytics.js"></script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,14 +29,20 @@
   <link rel="icon" href="assets/logo-icon.png" type="image/png" />
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MedicalClinic",
-    "name": "WorkWell Health — Mobile DOT Physicals",
-    "url": "https://workwell-health.com/naples.html",
-    "telephone": "+1-941-457-9825",
-    "areaServed": ["Naples FL", "Collier County FL", "Immokalee FL"]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "name": "WorkWell Health",
+  "url": "https://workwell-health.com/",
+  "telephone": "+1-941-457-9825",
+  "areaServed": [
+    "Naples FL",
+    "Collier County FL",
+    "Immokalee FL"
+  ],
+  "@id": "https://workwell-health.com/#clinic",
+  "legalName": "WorkWell Health, PLLC"
+}
   </script>
 </head>
 <body>
@@ -173,7 +172,7 @@
       Call Now
     </a>
     <a class="btn btn-outline" href="sms:+19414579825" style="background:#fff">Text</a>
-    <a class="btn btn-outline" href="contact.html" style="background:#fff">Book Visit</a>
+    <a class="btn btn-outline" href="contact.html#book" style="background:#fff">Book Visit</a>
   </div>
 
   <script>
@@ -188,12 +187,23 @@
         const isOpen = !mobilePanel.hidden;
         mobilePanel.hidden = isOpen;
         menuBtn.setAttribute("aria-expanded", String(!isOpen));
+        menuBtn.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !mobilePanel.hidden) {
+          mobilePanel.hidden = true;
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.setAttribute("aria-label", "Open menu");
+          menuBtn.focus();
+        }
       });
       mobilePanel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
         mobilePanel.hidden = true;
         menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open menu");
       }));
     }
   </script>
+  <script defer src="booking.js"></script>
 </body>
 </html>

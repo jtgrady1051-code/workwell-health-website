@@ -1,14 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KLERZCF6E5"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-KLERZCF6E5');
-  </script>
+  <script defer src="analytics.js"></script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,13 +29,43 @@
   <link rel="icon" href="assets/logo-icon.png" type="image/png" />
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MedicalClinic",
-    "name": "WorkWell Health — Mobile DOT Physicals",
-    "url": "https://workwell-health.com/",
-    "areaServed": ["Port Charlotte FL","Fort Myers FL","Sarasota FL","Naples FL","Cape Coral FL","Arcadia FL","Bradenton FL","Punta Gorda FL","Venice FL","Englewood FL","Tampa FL","Bonita Springs FL","Estero FL","Lehigh Acres FL","North Port FL","Immokalee FL","Sarasota County FL","Charlotte County FL","Lee County FL","Collier County FL","DeSoto County FL","Manatee County FL","Hardee County FL","Hillsborough County FL","Pasco County FL","Polk County FL"]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "name": "WorkWell Health",
+  "url": "https://workwell-health.com/",
+  "areaServed": [
+    "Port Charlotte FL",
+    "Fort Myers FL",
+    "Sarasota FL",
+    "Naples FL",
+    "Cape Coral FL",
+    "Arcadia FL",
+    "Bradenton FL",
+    "Punta Gorda FL",
+    "Venice FL",
+    "Englewood FL",
+    "Tampa FL",
+    "Bonita Springs FL",
+    "Estero FL",
+    "Lehigh Acres FL",
+    "North Port FL",
+    "Immokalee FL",
+    "Sarasota County FL",
+    "Charlotte County FL",
+    "Lee County FL",
+    "Collier County FL",
+    "DeSoto County FL",
+    "Manatee County FL",
+    "Hardee County FL",
+    "Hillsborough County FL",
+    "Pasco County FL",
+    "Polk County FL"
+  ],
+  "@id": "https://workwell-health.com/#clinic",
+  "legalName": "WorkWell Health, PLLC",
+  "telephone": "+1-941-457-9825"
+}
   </script>
 </head>
 <body>
@@ -92,8 +115,8 @@
     <div class="wrap">
       <p class="breadcrumb"><a href="index.html">Home</a> / Service Area</p>
       <p class="kicker">Where we work</p>
-      <h1>All of Southwest Florida</h1>
-      <p class="lede">Covering Sarasota, Charlotte, Lee, Collier, DeSoto, Manatee, Hardee, Hillsborough, Pasco, and Polk counties.</p>
+      <h1>Mobile physicals across Southwest Florida</h1>
+      <p class="lede">WorkWell Health visits trucks, marinas, fleets and worksites in Sarasota, Charlotte, Lee, Collier, DeSoto, Manatee, Hardee, Hillsborough, Pasco, and Polk counties. <a style="color:#fff;text-decoration:underline" href="services.html">See our mobile services</a> or <a style="color:#fff;text-decoration:underline" href="contact.html#book">request a visit</a>.</p>
     </div>
   </section>
 
@@ -335,7 +358,7 @@
       Call Now
     </a>
     <a class="btn btn-outline" href="sms:+19414579825" style="background:#fff">Text</a>
-    <a class="btn btn-outline" href="contact.html" style="background:#fff">Book Visit</a>
+    <a class="btn btn-outline" href="contact.html#book" style="background:#fff">Book Visit</a>
   </div>
 
   <script>
@@ -350,10 +373,20 @@
         const isOpen = !mobilePanel.hidden;
         mobilePanel.hidden = isOpen;
         menuBtn.setAttribute("aria-expanded", String(!isOpen));
+        menuBtn.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !mobilePanel.hidden) {
+          mobilePanel.hidden = true;
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.setAttribute("aria-label", "Open menu");
+          menuBtn.focus();
+        }
       });
       mobilePanel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
         mobilePanel.hidden = true;
         menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open menu");
       }));
     }
 
@@ -452,5 +485,6 @@
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllNow(); });
     })();
   </script>
+  <script defer src="booking.js"></script>
 </body>
 </html>

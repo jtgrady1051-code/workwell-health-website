@@ -1,14 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KLERZCF6E5"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-KLERZCF6E5');
-  </script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,20 +28,30 @@
   <link rel="icon" href="assets/logo-icon.png" type="image/png" />
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MedicalClinic",
-    "name": "WorkWell Health — Mobile DOT Physicals",
-    "url": "https://workwell-health.com/",
-    "telephone": "+1-941-457-9825",
-    "email": "krista@workwell-health.com",
-    "openingHoursSpecification": [{
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "name": "WorkWell Health",
+  "url": "https://workwell-health.com/",
+  "telephone": "+1-941-457-9825",
+  "email": "krista@workwell-health.com",
+  "openingHoursSpecification": [
+    {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
       "opens": "07:00",
       "closes": "17:00"
-    }]
-  }
+    }
+  ],
+  "@id": "https://workwell-health.com/#clinic",
+  "legalName": "WorkWell Health, PLLC"
+}
   </script>
 </head>
 <body>
@@ -98,9 +100,9 @@
   <section class="page-header">
     <div class="wrap">
       <p class="breadcrumb"><a href="index.html">Home</a> / Contact</p>
-      <p class="kicker">Get your card</p>
-      <h1>Book your visit</h1>
-      <p class="lede">Fastest way? Just call or text — we'll lock in a time on the spot.</p>
+      <p class="kicker">Request an appointment</p>
+      <h1>Request your mobile visit</h1>
+      <p class="lede">Choose a service and request a time, or call or text for the quickest response. We’ll contact you to confirm your appointment.</p>
     </div>
   </section>
 
@@ -123,24 +125,28 @@
             </a>
           </div>
         </div>
-        <form class="reveal" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="booking-heading">
+          <h2 id="booking-heading" class="booking-heading">Request an appointment</h2>
+          <p class="booking-intro">Tell us which service you need, your location and your preferred time.</p>
           <input type="hidden" name="access_key" value="9f814137-d162-4ff9-bbea-b76b9fac129e">
           <input type="hidden" name="subject" value="New booking request from workwell-health.com">
           <input type="hidden" name="from_name" value="WorkWell Health Website">
           <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-          <label for="f-name">Your name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="First and last name" required />
-          <label for="f-phone">Phone number</label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(941) 000-0000" required />
-          <label for="f-svc">What do you need?</label>
-          <select id="f-svc" name="service">
+          <label for="f-svc">Choose your service</label>
+          <select id="f-svc" name="service" required>
+            <option value="" selected disabled>Select a service</option>
             <option>DOT Physical</option>
             <option>Coast Guard / Captain's Physical</option>
             <option>Non-DOT Physical</option>
             <option>Drug Screen</option>
             <option>PPD / TB Test</option>
             <option>Fleet or Group Visit</option>
+            <option>Breath Alcohol Testing</option>
           </select>
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="First and last name" required />
+          <label for="f-phone">Phone number</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(941) 000-0000" required />
           <label for="f-city">Where are you?</label>
           <input id="f-city" name="city" type="text" placeholder="City or job site" required />
           <label for="f-when">When works?</label>
@@ -150,8 +156,10 @@
             <option>Early morning (before 8am)</option>
             <option>Saturday</option>
           </select>
-          <button class="btn btn-cta" type="submit">Request my visit</button>
-          <p class="form-note" id="form-note">We reply fast during business hours.</p>
+          <p class="booking-privacy">For scheduling only. Please do not enter medical history, test results or other clinical details.</p>
+          <button class="btn btn-cta" type="submit" disabled>Send appointment request</button>
+          <p class="form-note" id="form-note" role="status" aria-live="polite" aria-atomic="true">We reply during business hours. A request is not a confirmed appointment.</p>
+          <noscript><p class="booking-privacy">Online requests require JavaScript; please <a href="tel:+19414579825">call</a> or <a href="sms:+19414579825">text us</a> instead.</p></noscript>
         </form>
       </div>
     </div>
@@ -226,36 +234,24 @@
         const isOpen = !mobilePanel.hidden;
         mobilePanel.hidden = isOpen;
         menuBtn.setAttribute("aria-expanded", String(!isOpen));
+        menuBtn.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !mobilePanel.hidden) {
+          mobilePanel.hidden = true;
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.setAttribute("aria-label", "Open menu");
+          menuBtn.focus();
+        }
       });
       mobilePanel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
         mobilePanel.hidden = true;
         menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open menu");
       }));
     }
 
-    const contactForm = document.getElementById("contact-form");
-    const formNote = document.getElementById("form-note");
-    if (contactForm) {
-      contactForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const btn = contactForm.querySelector("button");
-        const originalLabel = btn.textContent;
-        btn.disabled = true;
-        btn.textContent = "Sending...";
-        try {
-          const data = new FormData(contactForm);
-          const res = await fetch(contactForm.action, { method: "POST", body: data, headers: { Accept: "application/json" } });
-          if (!res.ok) throw new Error("bad response");
-          contactForm.reset();
-          btn.textContent = "Request sent ✓";
-          formNote.textContent = "Got it — we'll reach out shortly. You can also call or text us anytime.";
-        } catch (err) {
-          btn.disabled = false;
-          btn.textContent = originalLabel;
-          formNote.innerHTML = "That didn't go through. Please call or text us at <a href=\"tel:+19414579825\">(941) 457-9825</a>, or email <a href=\"mailto:krista@workwell-health.com\">krista@workwell-health.com</a>.";
-        }
-      });
-    }
   </script>
+  <script defer src="booking.js"></script>
 </body>
 </html>
